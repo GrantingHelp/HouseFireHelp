@@ -12,6 +12,8 @@
  *   p     1 puts it in "Do this first" (keep 3 to 5 per stage).
  *   w     only show it when the person's answers fit, e.g. { housing: 'renter' }.
  *         With no answer chosen, every step shows.
+ *   r     resources to show under the step, by their name in RESOURCES,
+ *         e.g. r: ['receipt-log']. One resource can sit under many steps.
  *
  * Local contacts live in LOCAL, so another area can use the same steps
  * with its own numbers. Write {redCross} in a step to insert one.
@@ -34,6 +36,27 @@ window.HFH_CONTENT = {
   // Google Form for feedback. Paste the form's share link here.
   feedbackFormUrl: '',
 
+  /* Worksheets and in-depth guides.
+   *
+   * Worksheet:  { type: 'worksheet', title, digital: 'link', printable: 'link' }
+   *   Shows as "Title: Digital download | Printable download".
+   * Guide:      { type: 'guide', title, page: 'link to its page' }
+   *   Shows as "In-depth guide: Title →". The guide's own page holds the
+   *   printable version (start from guides/_template.html).
+   *
+   * Links can be files in the downloads/ folder (e.g. '/downloads/receipt-log.pdf')
+   * or a full web address. Leave a link '' and it shows as "coming soon".
+   */
+  RESOURCES: {
+    'first-night-sheet': { type: 'worksheet', title: 'First night sheet', digital: '', printable: '' },
+    'contacts-sheet': { type: 'worksheet', title: 'Names, numbers and case numbers', digital: '', printable: '' },
+    'loss-list': { type: 'worksheet', title: 'Room-by-room loss list', digital: '', printable: '' },
+    'receipt-log': { type: 'worksheet', title: 'Receipt log', digital: '', printable: '' },
+    'call-log': { type: 'worksheet', title: 'Call log', digital: '', printable: '' },
+    'deadlines-sheet': { type: 'worksheet', title: 'Next steps and deadlines', digital: '', printable: '' },
+    'insurance-guide': { type: 'guide', title: 'Working through an insurance claim', page: '' }
+  },
+
   TABS: [
     { id: 'hours', label: 'First hours', title: 'The first hours', intro: 'Right now, focus on safety, a place to sleep and a few key calls.' },
     { id: 'week', label: 'First week', title: 'The first week', intro: 'Protect the home, start the paperwork and replace what you need day to day.' },
@@ -55,14 +78,14 @@ window.HFH_CONTENT = {
       { p: 1, w: { injured: 'yes' }, t: 'Get medical care for burns or smoke breathing', d: 'Even if it seems minor. Tell responders about anyone who is coughing or short of breath.' },
       { p: 1, t: 'Stay out until the fire department says it is safe', d: 'Floors and walls can be weaker than they look.' },
       { p: 1, w: { displaced: 'yes' }, t: 'Find a safe place to sleep tonight', d: 'The American Red Cross can help with shelter, food, clothing and medicine: {redCross}.' },
-      { p: 1, w: { insured: 'yes' }, t: 'Call your insurance company', d: 'Ask what they want you to do first, and write down the claim number, the number your insurer gives this fire.' },
+      { p: 1, w: { insured: 'yes' }, r: ['contacts-sheet'], t: 'Call your insurance company', d: 'Ask what they want you to do first, and write down the claim number, the number your insurer gives this fire.' },
       { p: 1, w: { insured: 'unsure' }, t: 'Find out if you have insurance', d: 'Check email for a policy or bill, or ask your bank or landlord. Renters insurance is easy to forget you have.' },
       { w: { housing: 'renter' }, t: 'Tell your landlord about the fire', d: 'Ask who is securing the building and how to reach them.' },
       { w: { housing: 'owner' }, t: 'Tell your mortgage lender', d: 'They need to know, and it starts the paperwork early.' },
       { w: { pets: 'yes' }, t: 'Find and comfort your pets', d: 'Frightened animals may bite or scratch. Have a vet check them for smoke, which is hard to spot.' },
       { w: { kids: 'yes' }, t: 'Keep things simple for the kids tonight', d: 'A familiar adult, a comfort item and a short, honest explanation help most.' },
-      { t: 'Let family know you are safe', d: 'One text to one person who can tell everyone else saves you dozens of calls.' },
-      { t: 'Start keeping every receipt', d: 'Food, clothes, gas, a hotel. Your insurer or your taxes may need them later.' },
+      { r: ['first-night-sheet'], t: 'Let family know you are safe', d: 'One text to one person who can tell everyone else saves you dozens of calls.' },
+      { r: ['receipt-log'], t: 'Start keeping every receipt', d: 'Food, clothes, gas, a hotel. Your insurer or your taxes may need them later.' },
       { w: { insured: 'no' }, t: 'Ask about community help', d: 'The American Red Cross, the Salvation Army, churches and county offices can help when there is no insurance.' }
     ],
     week: [
@@ -78,9 +101,9 @@ window.HFH_CONTENT = {
       { w: { kids: 'yes' }, t: 'Tell the school', d: 'Teachers and counselors can help with supplies, rides and a little patience.' }
     ],
     month: [
-      { p: 1, t: 'List what was lost, room by room', d: 'Use photos, old receipts and bank statements. It is slow, so do one room at a time.' },
-      { p: 1, t: 'Keep a call log', d: 'For every call: the date, who you spoke to and what they said. It settles disagreements later.' },
-      { p: 1, w: { insured: 'yes' }, t: 'Work through the claim with your adjuster', d: 'The adjuster is the person your insurer sends to decide what the claim pays. Ask how they value your home and belongings, and what paperwork they still need.' },
+      { p: 1, r: ['loss-list'], t: 'List what was lost, room by room', d: 'Use photos, old receipts and bank statements. It is slow, so do one room at a time.' },
+      { p: 1, r: ['call-log'], t: 'Keep a call log', d: 'For every call: the date, who you spoke to and what they said. It settles disagreements later.' },
+      { p: 1, w: { insured: 'yes' }, r: ['insurance-guide'], t: 'Work through the claim with your adjuster', d: 'The adjuster is the person your insurer sends to decide what the claim pays. Ask how they value your home and belongings, and what paperwork they still need.' },
       { w: { insured: 'no' }, t: 'Follow up with community programs', d: 'Ask each group what they can cover and whether they work together, so you aren’t asking twice.' },
       { t: 'Clean what can be saved carefully', d: 'Soot and dirty water can be health hazards. Smoke and water can damage things the fire didn’t touch.' },
       { w: { pets: 'yes' }, t: 'Keep pets out until cleanup is done', d: 'Soot and debris are hard on paws and lungs.' },
@@ -88,8 +111,8 @@ window.HFH_CONTENT = {
     ],
     months: [
       { p: 1, t: 'Ask about tax help for fire losses', d: 'An accountant or the IRS can tell you whether your losses qualify for anything.' },
-      { p: 1, t: 'Plan the rebuild or the move', d: 'Get written estimates and keep copies of everything you sign.' },
-      { w: { displaced: 'yes' }, t: 'Know when temporary housing ends', d: 'Ask for the end date in writing and plan a month ahead.' },
+      { p: 1, r: ['deadlines-sheet'], t: 'Plan the rebuild or the move', d: 'Get written estimates and keep copies of everything you sign.' },
+      { w: { displaced: 'yes' }, r: ['deadlines-sheet'], t: 'Know when temporary housing ends', d: 'Ask for the end date in writing and plan a month ahead.' },
       { t: 'Replace the rest of your documents', d: 'Titles, deeds, wills, medical records, warranties and old tax records.' },
       { w: { kids: 'yes' }, t: 'Check in with the kids again', d: 'Some children show stress weeks or months later. That is normal and worth talking about.' },
       { t: 'Tell us what you wish you had known', d: 'Your answers shape what the next family sees first.' }

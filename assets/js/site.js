@@ -34,6 +34,46 @@
     return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
+  /* ---------- Shared: worksheets and guides under a step ---------- */
+
+  function soon(label) {
+    return el('span', { class: 'resource__soon', text: label + ' (coming soon)' });
+  }
+
+  function resourceLink(url, label, context, newTab) {
+    if (!url) return soon(label);
+    var a = el('a', { class: 'resource__link', href: url }, [
+      document.createTextNode(label),
+      el('span', { class: 'visually-hidden', text: ', ' + context })
+    ]);
+    if (newTab) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    }
+    return a;
+  }
+
+  function resources(ids) {
+    var list = (ids || []).map(function (id) { return C.RESOURCES && C.RESOURCES[id]; }).filter(Boolean);
+    if (!list.length) return null;
+    return el('ul', { class: 'resources' }, list.map(function (r) {
+      if (r.type === 'guide') {
+        return el('li', { class: 'resource' }, [
+          el('span', { class: 'resource__title', text: 'In-depth guide: ' }),
+          r.page
+            ? el('a', { class: 'resource__link', href: r.page, text: r.title + ' →' })
+            : soon(r.title)
+        ]);
+      }
+      return el('li', { class: 'resource' }, [
+        el('span', { class: 'resource__title', text: r.title + ': ' }),
+        resourceLink(r.digital, 'Digital download', r.title, true),
+        el('span', { class: 'resource__sep', 'aria-hidden': 'true', text: ' | ' }),
+        resourceLink(r.printable, 'Printable download', r.title, true)
+      ]);
+    }));
+  }
+
   /* ---------- Shared: sources and review date ---------- */
 
   document.querySelectorAll('[data-sources]').forEach(function (box) {
@@ -76,7 +116,8 @@
       el('ol', null, C.SUPPORT_FIRST.map(function (s) {
         return el('li', null, [
           el('div', { class: 'hf-step__title', text: s.t }),
-          el('div', { class: 'hf-step__detail', text: fillLocal(s.d) })
+          el('div', { class: 'hf-step__detail', text: fillLocal(s.d) }),
+          resources(s.r)
         ]);
       }))
     ]));
@@ -167,7 +208,7 @@
   function stepItem(it) {
     var title = el('div', { class: 'hf-step__title', text: it.t });
     if (forYou(it)) title.appendChild(el('span', { class: 'hf-tag', text: 'For your situation' }));
-    return el('li', null, [title, el('div', { class: 'hf-step__detail', text: fillLocal(it.d) })]);
+    return el('li', null, [title, el('div', { class: 'hf-step__detail', text: fillLocal(it.d) }), resources(it.r)]);
   }
 
   function renderSteps() {

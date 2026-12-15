@@ -14,6 +14,7 @@ This branch is a **test version**. It is not ready to publish: the guidance is s
 | I was in a fire: time tabs, situation choices, steps | `help/index.html` |
 | I know someone who was | `help/supporting/index.html` |
 | About: why, goals, how to get involved | `about/index.html` |
+| Template for in-depth guides (copy it for each new guide) | `guides/_template/index.html` |
 
 Every page has a "Get help now" button in the header, so the guidance is never more than one tap away.
 
@@ -25,6 +26,17 @@ All steps, stages, situation choices, local contacts, sources, the review date a
 - Set `lastReviewed` to a date, such as `'2027-03-01'`, once the content has been reviewed.
 - Paste the Google Form share link into `feedbackFormUrl`.
 
+## Worksheets and in-depth guides
+
+Every worksheet has a digital and a printable version. Both are listed once in `RESOURCES` in `assets/js/content.js`, and a step shows them when it names them in `r`:
+
+- A worksheet shows under its step as **Title: Digital download | Printable download**.
+- An in-depth guide shows as **In-depth guide: Title →** and opens its own page, which has the printable download. The digital version of a guide is that page.
+
+To add a worksheet, put both files in `downloads/` and fill in its `digital` and `printable` links. Any link left empty shows as "coming soon".
+
+To add a guide, copy the `guides/_template` folder, rename it (for example `guides/insurance-claim`), write the guide in it, and set its `page` link in `RESOURCES`.
+
 ## Look and feel
 
 Colors, type, spacing and components follow the House Fire Help Network brand kit and live in `assets/css/site.css`. Logos are in `assets/img`. The Inter font is in `assets/fonts`, under the SIL Open Font License (`OFL.txt`).
@@ -34,6 +46,8 @@ Colors, type, spacing and components follow the House Fire Help Network brand ki
 - [ ] Content reviewed; `lastReviewed` set; remove the "Not reviewed yet" notices in `help/index.html` and `help/supporting/index.html`.
 - [ ] Real local numbers in `LOCAL` (no `[BRACKETS]` left).
 - [ ] Google Form created and linked in `feedbackFormUrl`.
+- [ ] Every worksheet and guide in `RESOURCES` linked, or removed from its steps (no "coming soon" left).
+- [ ] Remove the `guides/_template` folder from the live site, or keep it unlinked.
 - [ ] Contact email added on the About page (replace `[CONTACT EMAIL]`).
 - [ ] Founders' story added on the About page (replace the "Draft" notice).
 - [ ] Remove the "Test version" banner and the `noindex` line from every page.
