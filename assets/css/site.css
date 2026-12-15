@@ -26,8 +26,6 @@
   --ink-faint: #5c6169;
   --line: #ddd8cc;
   --line-control: #857f72;
-  --notice: #fff4d6;
-  --notice-ink: #5e3b1c;
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
@@ -104,8 +102,9 @@ textarea:focus-visible {
 .test-banner {
   margin: 0;
   padding: 8px var(--space-24);
-  background: var(--notice);
-  color: var(--notice-ink);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink-muted);
   font-size: 14px;
   text-align: center;
 }
@@ -352,8 +351,10 @@ main { flex: 1; }
   margin: 0;
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-choice);
-  background: var(--notice);
-  color: var(--notice-ink);
+  border: 1px solid var(--line-control);
+  border-left: 4px solid var(--teal);
+  background: var(--white);
+  color: var(--ink);
   font-size: 15px;
 }
 .hf-notice strong { font-weight: 700; }
